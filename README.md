@@ -51,5 +51,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="GitHub stats: contributions, commits, pull requests, stars and top languages" width="100%">
+  <img src="assets/stats-light.svg" alt="GitHub stats: contributions, commits, repos, stars and top languages" width="100%">
 </picture>

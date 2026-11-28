@@ -1,7 +1,7 @@
 """Draws the profile's pictures into assets/:
 
   header-{dark,light}.svg  the squid, "clay" in a pixel font, and a quote
-  stats-{dark,light}.svg   stars, contributions, PRs and top languages
+  stats-{dark,light}.svg   stars, contributions, repos and top languages
 
 Run by .github/workflows/profile.yml every day. Locally: python scripts/build.py
 (uses the GitHub CLI when GITHUB_TOKEN isn't set). Standard library only.
@@ -95,7 +95,6 @@ def header(theme):
 QUERY = """{user(login:"%s"){
   contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}
     totalCommitContributions totalPullRequestContributions}
-  pullRequests{totalCount}
   repositories(ownerAffiliations:OWNER,isFork:false,first:100,privacy:PUBLIC){nodes{name stargazerCount
     languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}}""" % USER
 
@@ -129,7 +128,7 @@ def stats(theme, user):
     total = sum(v[0] for _, v in top) or 1
     items = [("contributions", cc["contributionCalendar"]["totalContributions"]),
              ("commits", cc["totalCommitContributions"]),
-             ("pull requests", user["pullRequests"]["totalCount"]),
+             ("repos", len([r for r in repos if r["name"] != USER])),
              ("stars", stars)]
     w = 840
     col = w / len(items)
